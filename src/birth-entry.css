@@ -1,0 +1,80 @@
+.report-sheet--entry {
+  width: min(900px, calc(100% - 32px));
+  margin-top: clamp(16px, 3.3vw, 40px);
+  padding: clamp(16px, 3.4vw, 40px) clamp(14px, 3.7vw, 46px) 16px;
+}
+
+.report-title-text { min-width: 0; }
+.report-title h1:focus { outline: none; }
+.report-subject { margin: 6px 0 0; color: var(--report-teal); font-size: 14px; overflow-wrap: anywhere; }
+
+.report-sheet--entry .report-title { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-bottom: 16px; }
+.report-sheet--entry .report-title h1 { color: var(--report-dark); text-align: center; }
+.report-sheet--entry .report-title > button { justify-self: end; }
+.birth-intro { margin: 12px 0 20px; color: var(--report-muted); font-size: 15px; text-align: center; }
+.birth-fields { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.birth-row {
+  display: grid;
+  grid-template-columns: clamp(92px, 19%, 150px) minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  min-height: 43px;
+}
+.birth-label { color: var(--report-dark); font-size: 16px; font-weight: 600; }
+.birth-control { min-width: 0; }
+.birth-control :is(input:not([type="checkbox"]), select) {
+  min-width: 0;
+  width: 100%;
+  min-height: 43px;
+  padding: 6px 10px;
+  border: 1px solid var(--report-line);
+  border-radius: 5px;
+  background: var(--report-paper);
+  color: var(--report-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.birth-control input::placeholder { color: var(--report-muted); opacity: 1; }
+.birth-control input:disabled { background: var(--report-soft); color: var(--report-muted); }
+.birth-inline-control { display: flex; gap: 10px; align-items: center; }
+.birth-inline-control > input { flex: 1; }
+.birth-now { min-height: 43px; }
+.birth-lunar-controls { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 7px; }
+.birth-leap { margin-top: 5px; }
+.birth-choices { display: flex; align-items: center; flex-wrap: wrap; gap: 4px clamp(16px, 4vw, 34px); min-width: 0; margin: 0; padding: 0; border: 0; font-size: 15px; }
+.birth-choices label, .birth-inline-choice { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; white-space: nowrap; }
+.birth-entry :is(input[type="radio"], input[type="checkbox"]) { width: 17px; height: 17px; margin: 0; accent-color: var(--report-teal); }
+.birth-inline-choice { color: var(--report-muted); font-size: 14px; }
+.birth-field-note { display: block; margin-top: 5px; color: var(--report-muted); font-size: 12px; }
+
+.birth-submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 5px;
+  color: #fffaf0;
+  background: var(--report-teal);
+  font: 700 18px/1.4 var(--report-serif);
+  cursor: pointer;
+}
+.birth-submit:hover { background: var(--report-dark); }
+.birth-submit:focus-visible { outline-color: #fffaf0; outline-offset: -4px; }
+.birth-submit:disabled { opacity: .65; cursor: wait; }
+.birth-privacy { margin: 10px 0 0; color: var(--report-muted); font-size: 12px; text-align: center; }
+.birth-error { margin: 12px 0 0; padding: 7px 9px; border-left: 3px solid var(--report-accent); color: var(--report-accent); background: var(--report-soft); font-size: 14px; }
+
+@media (max-width: 645px) {
+  .report-sheet--entry { width: calc(100% - 16px); margin-top: 10px; }
+}
+
+@container chart-report (max-width: 470px) {
+  .birth-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .birth-label { font-size: 14px; }
+  .birth-intro { margin-bottom: 14px; }
+}

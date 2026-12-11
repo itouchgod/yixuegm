@@ -117,29 +117,6 @@
 .report-app :focus-visible { outline: 2px solid var(--report-teal); outline-offset: -2px; }
 .report-nav :focus-visible { outline-color: #fff; }
 
-.report-sheet .input-panel {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 12px 18px;
-  margin-top: 10px;
-  padding: 14px;
-  border: 1px solid var(--report-line);
-  border-radius: 5px;
-  background: var(--report-soft);
-}
-
-.report-sheet .input-panel :is(label, fieldset, .calculate-button, .privacy-note, .toggle-row) { min-width: 0; margin: 0; }
-.report-sheet .input-panel input { min-width: 0; }
-.report-sheet .input-panel label { grid-template-columns: 78px minmax(0, 1fr); }
-.report-sheet .input-panel legend { float: left; min-height: 38px; align-content: center; }
-.report-sheet .toggle-row { min-height: 38px; padding: 0; border: 0; }
-.report-sheet .input-panel .privacy-note { grid-column: 1 / -1; color: var(--report-muted); }
-.report-sheet .input-panel .calculate-button, .report-sheet .input-panel .switch.on, .report-sheet .input-panel .segmented .selected { background: var(--report-teal); }
-.report-sheet .input-panel .calculate-button { height: 38px; box-shadow: none; }
-.report-sheet .input-panel .calculate-button:hover { transform: none; background: var(--report-dark); }
-.report-sheet .loading-panel, .report-sheet .error-panel { min-height: 14rem; background: transparent; }
-
 .report-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -302,13 +279,11 @@
   .luck-matrix { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; border: 0; border-radius: 0; overflow: visible; --year-height: 34px; }
   .luck-matrix-group { display: grid; grid-template-columns: 48px repeat(3, minmax(0, 1fr)); overflow: clip; border: 1px solid var(--report-line); border-radius: 5px; }
   .luck-matrix-labels-repeat { display: grid; }
-  .report-sheet .input-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @container chart-report (max-width: 520px) {
   .report-meta { grid-template-columns: minmax(0, 1fr); font-size: 13px; }
   .report-meta > div:nth-child(2) { grid-row: 3; }
-  .report-sheet .input-panel { grid-template-columns: minmax(0, 1fr); }
   .report-pillars { font-size: 12px; }
   .report-pillars thead th { font-size: 13px; }
   .pillar-label-col { width: 16%; }

@@ -66,7 +66,7 @@ export function BaziReport({ data, city, gender }: { data: BaziReportData; city:
       <div><dt>公历</dt><dd>{formatSolar(civilSolar)} · {gender === 'male' ? '男命' : '女命'}</dd></div>
       <div><dt>出生地</dt><dd>{city.trim() || '未填写'}</dd></div>
       <div><dt>农历</dt><dd>{lunarDate}</dd></div>
-      <div><dt>真太阳时</dt><dd>{chart.solarTimeInfo?.trueSolarDateTime ?? '未启用'}</dd></div>
+      <div><dt>真太阳时</dt><dd>{chart.solarTimeInfo?.trueSolarDateTime ?? (hour ? '未启用' : '时辰未知')}</dd></div>
     </dl>
 
     <section aria-labelledby="report-pillars-title">
@@ -82,7 +82,9 @@ export function BaziReport({ data, city, gender }: { data: BaziReportData; city:
       <h2 className="report-section-title" id="report-luck-title">大运流年</h2>
       {chart.daYun.cycles.length > 0 ? <>
         <p className="luck-start">
-          <span><b>起运</b> {chart.daYun.startAge} 岁{chart.daYun.startDate && ` · ${chart.daYun.startDate}`}</span>
+          <span><b>起运</b> {chart.daYun.timing?.status === 'UNAVAILABLE'
+            ? `约 ${chart.daYun.startAge} 岁 · ${hour ? '起运时刻无法精算' : '时辰未知'}`
+            : `${chart.daYun.startAge} 岁${chart.daYun.startDate ? ` · ${chart.daYun.startDate}` : ''}`}</span>
           <span><b>大运</b> 每十年一运 · {chart.daYun.isForward ? '顺行' : '逆行'}</span>
           <span>流年以立春换岁</span>
         </p>
