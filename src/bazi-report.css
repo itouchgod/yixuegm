@@ -12,14 +12,13 @@
   --report-accent: #a63420;
   --report-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   display: block;
+  min-height: 100vh;
   padding-bottom: 20px;
   color: var(--report-ink);
   background: var(--report-backdrop);
 }
 
-.report-app .nav-rail {
-  position: static;
-  inset: auto;
+.report-nav {
   display: flex;
   flex-direction: row;
   align-items: stretch;
@@ -34,6 +33,8 @@
 }
 
 .report-app .brand {
+  display: flex;
+  align-items: center;
   width: auto;
   min-width: 0;
   min-height: 0;
@@ -42,11 +43,10 @@
   gap: 9px;
 }
 
-.report-app .brand-mark { width: 33px; height: 33px; }
+.report-app .brand-mark { display: block; flex: none; width: 33px; height: 33px; }
 .report-app .brand strong { font: 700 21px/1.2 var(--report-serif); }
-.report-app .brand small, .report-app .nav-note, .report-app .nav-item small, .report-app .nav-item svg { display: none; }
 
-.report-app .nav-rail nav {
+.report-nav nav {
   display: flex;
   flex: 1;
   gap: 2px;
@@ -55,17 +55,20 @@
 }
 
 .report-app .nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
   flex: none;
   width: auto;
   min-height: 44px;
   padding: 6px 12px;
   color: #e8f0e6;
   background: transparent;
-  justify-content: center;
 }
 
-.report-app .nav-item.active { color: #fff; box-shadow: none; }
-.report-app .nav-item::before { display: none; }
+.report-app .nav-item.active { color: #fff; }
 .report-app .nav-item:hover { background: #ffffff12; }
 .report-app .nav-item b { white-space: nowrap; font: 600 15px var(--report-serif); letter-spacing: .01em; }
 .report-app .nav-item.active b { text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px; }
@@ -90,7 +93,7 @@
 .report-nav-actions button:disabled { opacity: .50; cursor: default; }
 
 .report-sheet {
-  container: bazi-report / inline-size;
+  container: chart-report / inline-size;
   width: min(1100px, calc(100% - 32px));
   margin: 20px auto 0;
   padding: 20px clamp(12px, 2.3vw, 28px) 16px;
@@ -112,7 +115,7 @@
 .report-edit, .selected-year button { color: var(--report-teal); }
 .report-edit:hover, .selected-year button:hover { background: var(--report-day); }
 .report-app :focus-visible { outline: 2px solid var(--report-teal); outline-offset: -2px; }
-.report-app .nav-rail :focus-visible { outline-color: #fff; }
+.report-nav :focus-visible { outline-color: #fff; }
 
 .report-sheet .input-panel {
   display: grid;
@@ -130,7 +133,6 @@
 .report-sheet .input-panel input { min-width: 0; }
 .report-sheet .input-panel label { grid-template-columns: 78px minmax(0, 1fr); }
 .report-sheet .input-panel legend { float: left; min-height: 38px; align-content: center; }
-.report-sheet .input-panel .panel-title { display: none; }
 .report-sheet .toggle-row { min-height: 38px; padding: 0; border: 0; }
 .report-sheet .input-panel .privacy-note { grid-column: 1 / -1; color: var(--report-muted); }
 .report-sheet .input-panel .calculate-button, .report-sheet .input-panel .switch.on, .report-sheet .input-panel .segmented .selected { background: var(--report-teal); }
@@ -296,14 +298,14 @@
 .annual-dialog form button { display: grid; place-items: center; width: 34px; height: 34px; background: transparent; border: 0; cursor: pointer; }
 .report-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-top: 10px; margin-top: 16px; border-top: 1px solid var(--report-line); color: var(--report-muted); font-size: 12px; }
 
-@container bazi-report (max-width: 730px) {
+@container chart-report (max-width: 730px) {
   .luck-matrix { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; border: 0; border-radius: 0; overflow: visible; --year-height: 34px; }
   .luck-matrix-group { display: grid; grid-template-columns: 48px repeat(3, minmax(0, 1fr)); overflow: clip; border: 1px solid var(--report-line); border-radius: 5px; }
   .luck-matrix-labels-repeat { display: grid; }
   .report-sheet .input-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@container bazi-report (max-width: 520px) {
+@container chart-report (max-width: 520px) {
   .report-meta { grid-template-columns: minmax(0, 1fr); font-size: 13px; }
   .report-meta > div:nth-child(2) { grid-row: 3; }
   .report-sheet .input-panel { grid-template-columns: minmax(0, 1fr); }
@@ -316,8 +318,8 @@
 }
 
 @media (max-width: 645px) {
-  .report-app .nav-rail { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; padding-top: 8px; }
-  .report-app .nav-rail nav { order: 3; flex: 1 0 100%; padding: 0; }
+  .report-nav { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; padding-top: 8px; }
+  .report-nav nav { order: 3; flex: 1 0 100%; padding: 0; }
   .report-app .nav-item { flex: 1; min-height: 38px; padding: 4px 2px; }
   .report-app .nav-item b { font-size: 14px; }
   .report-nav-actions button { min-height: 32px; padding-inline: 7px; }

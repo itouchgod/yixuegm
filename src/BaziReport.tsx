@@ -91,7 +91,6 @@ export function BaziReport({ data, city, gender }: { data: BaziReportData; city:
     </section>
 
     <ReportRules chart={chart} pillars={pillars} ruleId={reading?.ruleId} />
-    <footer className="report-footer"><span>易学天机 · GODMIND</span><span>传统文化研究与参考</span></footer>
   </>;
 }
 

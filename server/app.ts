@@ -1,11 +1,17 @@
 import cors from 'cors';
 import express from 'express';
 import engine from '@openfate/bazi-engine';
-import { calculateZiweiChart, detectZiweiPatterns } from '@openfate/ziwei-engine';
-import { calculateWesternChart, detectWesternPatterns } from '@openfate/astrology-engine';
+import { calculateZiweiChart, detectZiweiPatterns, listZiweiPatterns } from '@openfate/ziwei-engine';
+import { calculateWesternChart, detectWesternPatterns, listWesternPatterns } from '@openfate/astrology-engine';
 
 const HEAVENLY_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
 const EARTHLY_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const ZIWEI_PATTERN_NAMES = new Map(listZiweiPatterns().map(({ id, name }) => [id, name]));
+const WESTERN_PATTERN_NAMES = new Map(listWesternPatterns().map(({ id, name }) => [id, name]));
+
+function withPatternNames<T extends { matches: string[] }>(patterns: T, names: Map<string, string>) {
+  return { ...patterns, names: Object.fromEntries(patterns.matches.map((id) => [id, names.get(id) ?? id])) };
+}
 
 function annualPillar(year: number) {
   const stem = HEAVENLY_STEMS[((year - 4) % 10 + 10) % 10];
@@ -71,7 +77,7 @@ app.post('/api/ziwei', async (req, res) => {
   try {
     const chart = await calculateZiweiChart(req.body);
     const patterns = detectZiweiPatterns(chart);
-    res.json({ chart, patterns });
+    res.json({ chart, patterns: withPatternNames(patterns, ZIWEI_PATTERN_NAMES) });
   } catch (error) {
     res.status(400).json({ error: error instanceof Error ? error.message : '紫微排盘失败' });
   }
@@ -81,7 +87,7 @@ app.post('/api/western', (req, res) => {
   try {
     const chart = calculateWesternChart(req.body);
     const patterns = detectWesternPatterns(chart);
-    res.json({ chart, patterns });
+    res.json({ chart, patterns: withPatternNames(patterns, WESTERN_PATTERN_NAMES) });
   } catch (error) {
     res.status(400).json({ error: error instanceof Error ? error.message : '西洋占星排盘失败' });
   }
