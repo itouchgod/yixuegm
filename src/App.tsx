@@ -121,7 +121,7 @@ function App() {
             </button>;
           })}
         </nav>
-        <div className="nav-note"><Compass size={17} /><span>本地确定性计算<br /><em>不上传出生资料</em></span></div>
+        <div className="nav-note"><Compass size={17} /><span>确定性排盘<br /><em>命盘保存在当前浏览器</em></span></div>
       </aside>
 
       <main className="workspace">
@@ -166,7 +166,7 @@ function InputPanel({ mode, form, update, calculate, loading }: { mode: Mode; fo
     <label><span>时区</span><select value={form.timezone} onChange={(event) => update('timezone', event.target.value)}><option value="8">UTC+8</option><option value="9">UTC+9</option><option value="7">UTC+7</option><option value="0">UTC+0</option><option value="-5">UTC−5</option></select></label>
     {mode !== 'western' && <div className="toggle-row"><span>真太阳时<small>按出生地经度校正</small></span><button aria-label="真太阳时" className={`switch ${form.trueSolar ? 'on' : ''}`} onClick={() => update('trueSolar', !form.trueSolar)}><i /></button></div>}
     <button className="calculate-button" onClick={calculate} disabled={loading}>{loading ? <LoaderCircle className="spin" size={18} /> : <CircleDot size={18} />}{MODE_META[mode].action}</button>
-    <p className="privacy-note">计算在本机完成。结论仅作传统文化研究与自我观察，不替代专业建议。</p>
+    <p className="privacy-note">出生资料发送至本站排盘服务进行计算。排盘结果供传统文化研究与自我观察使用。</p>
   </aside>;
 }
 

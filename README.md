@@ -7,12 +7,12 @@
 - 八字命理：四柱、十神、藏干、纳音、真太阳时、五行结构、地支关系、精确大运起运与关系章规则。
 - 紫微斗数：十二宫、主辅星曜、四化、宫位三方四正、83 条公开格局规则。
 - 西洋占星：十大星体、回归黄道、整宫制宫位、主要相位与 36 条格局规则。
-- 本地保存与 JSON 导出；出生资料仅发送到本机 Node 服务，不连接外部命理 API。
+- 命盘可保存到当前浏览器或导出为 JSON。出生资料发送到本站的 Node 排盘服务，本地开发时服务运行在本机，线上部署时服务运行在 Vercel。排盘引擎直接计算，无需第三方命理 API。
 
 ## 技术结构
 
 - React 19 + Vite 7：界面与交互。
-- Express 5：本机计算接口。
+- Express 5：计算接口，可运行在本机或 Vercel Functions。
 - `@openfate/bazi-engine`、`@openfate/ziwei-engine`、`@openfate/astrology-engine`：确定性排盘。
 - 八字大运固定使用 `DAYUN_SECOND_V2`，换日规则使用 `ZI_HOUR_23`。
 
@@ -28,6 +28,10 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## 部署到 Vercel
+
+在 Vercel 导入 `itouchgod/yixuegm`，选择仓库根目录。项目内的 `vercel.json` 使用 Vite 构建页面，并将 `/api/*` 部署为 Node.js 函数。无需添加环境变量。部署后打开 `/api/health` 检查排盘服务。
 
 ## 设计
 
