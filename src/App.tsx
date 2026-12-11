@@ -112,7 +112,13 @@ function App() {
   return (
     <div className="app-shell">
       <aside className="nav-rail">
-        <div className="brand"><span className="brand-mark">易</span><div><strong>易学天机</strong><small>YIXUE TIANJI</small></div></div>
+        <div className="brand">
+          <img className="brand-mark" src="/godmind-logo.png" alt="" width="40" height="40" />
+          <div>
+            <strong>易学天机</strong>
+            <small lang="en">GODMIND</small>
+          </div>
+        </div>
         <nav aria-label="术数类型">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;

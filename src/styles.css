@@ -25,10 +25,10 @@ button { color: inherit; }
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 224px minmax(0, 1fr); background: var(--paper); }
 .nav-rail { position: fixed; inset: 0 auto 0 0; width: 224px; z-index: 5; display: flex; flex-direction: column; color: #eee9df; background: radial-gradient(circle at 40% 15%, #2a2824 0, #1b1a18 40%, #131311 100%); border-right: 1px solid #393632; }
 .brand { min-height: 88px; display: flex; align-items: center; gap: 12px; padding: 0 23px; border-bottom: 1px solid #393631; }
-.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; color: #1a1816; background: #eee8dc; font-family: 'Noto Serif SC', serif; font-size: 25px; font-weight: 900; transform: rotate(-2deg); }
+.brand-mark { display: block; width: 40px; height: 40px; flex: none; }
 .brand div { display: grid; gap: 2px; }
-.brand strong { font: 700 19px/1.2 'Noto Serif SC', serif; letter-spacing: .08em; }
-.brand small { font: 9px/1.2 'Source Code Pro', monospace; letter-spacing: .18em; color: #858079; }
+.brand strong { font: 700 19px/1.2 'Noto Serif SC', serif; letter-spacing: .08em; white-space: nowrap; }
+.brand small { font: 500 10px/1.2 'Source Code Pro', monospace; letter-spacing: .22em; color: #bdb5a9; }
 .nav-rail nav { display: grid; gap: 5px; padding: 18px 12px; }
 .nav-item { position: relative; width: 100%; border: 0; background: transparent; color: #aaa59d; padding: 14px 12px; display: flex; gap: 13px; align-items: center; text-align: left; cursor: pointer; transition: .2s ease; }
 .nav-item::before { content: ''; position: absolute; inset: 5px auto 5px 0; width: 2px; background: transparent; }
@@ -221,7 +221,7 @@ button { color: inherit; }
   .app-shell { display: block; }
   .nav-rail { position: sticky; top: 0; width: 100%; height: 64px; flex-direction: row; align-items: center; z-index: 10; }
   .brand { min-height: 64px; width: 190px; border-bottom: 0; }
-  .brand-mark { width: 34px; height: 34px; font-size: 20px; }
+  .brand-mark { width: 34px; height: 34px; }
   .nav-rail nav { display: flex; padding: 0 5px; }
   .nav-item { width: auto; min-height: 64px; padding: 10px 14px; }
   .nav-item small, .nav-note { display: none; }
@@ -236,11 +236,11 @@ button { color: inherit; }
 
 @media (max-width: 760px) {
   .nav-rail { overflow-x: auto; }
-  .brand { min-width: 146px; padding: 0 10px; }
+  .brand { width: auto; min-width: 132px; gap: 8px; padding: 0 10px; }
   .brand strong { font-size: 15px; }
-  .brand small { display: none; }
+  .brand small { font-size: 8px; }
   .nav-item { padding: 10px; }
-  .nav-item b { font-size: 13px; }
+  .nav-item b { font-size: 13px; white-space: nowrap; }
   .topbar { top: 64px; height: 60px; padding: 0 15px; }
   .topbar h1 { font-size: 23px; }
   .crumb, .top-actions button:not(:nth-child(3)) { display: none; }
@@ -255,6 +255,14 @@ button { color: inherit; }
   .relation-list > div { grid-template-columns: 60px 1fr; }
   .relation-list code { display: none; }
   .palace-board { grid-template-rows: repeat(4, 150px); }
+}
+
+@media (max-width: 480px) {
+  .brand { flex: none; }
+  .nav-rail nav { flex: 1; min-width: 0; gap: 0; padding: 0; }
+  .nav-item { flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; padding: 5px 2px; }
+  .nav-item svg { width: 16px; height: 16px; }
+  .nav-item b { font-size: 11px; letter-spacing: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
