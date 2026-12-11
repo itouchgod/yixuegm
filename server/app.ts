@@ -4,6 +4,44 @@ import engine from '@openfate/bazi-engine';
 import { calculateZiweiChart, detectZiweiPatterns } from '@openfate/ziwei-engine';
 import { calculateWesternChart, detectWesternPatterns } from '@openfate/astrology-engine';
 
+const HEAVENLY_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+const EARTHLY_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+function annualPillar(year: number) {
+  const stem = HEAVENLY_STEMS[((year - 4) % 10 + 10) % 10];
+  const branch = EARTHLY_BRANCHES[((year - 4) % 12 + 12) % 12];
+  return { stem, branch, ganZhi: `${stem}${branch}` };
+}
+
+function withAnnualLuck(chart: ReturnType<typeof engine.calculateBaziChart>) {
+  const natalBranches = {
+    year: chart.pillars.year.branch,
+    month: chart.pillars.month.branch,
+    day: chart.pillars.day.branch,
+    hour: chart.pillars.hour?.branch,
+  };
+  const dayMaster = chart.pillars.day.stem;
+  const cycles = chart.daYun.cycles.map((cycle) => ({
+    ...cycle,
+    annuals: Array.from({ length: cycle.endYear - cycle.startYear + 1 }, (_, offset) => {
+      const year = cycle.startYear + offset;
+      const pillar = annualPillar(year);
+      return {
+        year,
+        age: cycle.startAge + offset,
+        ...pillar,
+        stemTenGod: engine.calculateTenGod(dayMaster, pillar.stem),
+        interactions: engine.detectInteractions(natalBranches, {
+          annualBranch: pillar.branch,
+          dayunBranch: cycle.branch,
+        }),
+      };
+    }),
+  }));
+
+  return { ...chart, daYun: { ...chart.daYun, cycles } };
+}
+
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
@@ -21,7 +59,7 @@ app.post('/api/bazi', (req, res) => {
       enableTrueSolarTime: req.body.enableTrueSolarTime ?? true,
       daYunTimingVersion: 'DAYUN_SECOND_V2',
     };
-    const chart = engine.calculateBaziChart(input as Parameters<typeof engine.calculateBaziChart>[0]);
+    const chart = withAnnualLuck(engine.calculateBaziChart(input as Parameters<typeof engine.calculateBaziChart>[0]));
     const reading = engine.readBaziRelationship(chart);
     res.json({ chart, reading });
   } catch (error) {

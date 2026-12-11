@@ -227,7 +227,7 @@ function BaziView({ data }: { data: Json }) {
       <div className="evidence"><span>规则证据</span><code>{reading.ruleId ?? 'deterministic-chart'}</code></div>
     </aside>
     <div className="lower-data">
-      <section className="luck-section"><header><h3>大运</h3><span>{chart.daYun?.isForward === true ? '顺行' : chart.daYun?.isForward === false ? '逆行' : '运程'} · {chart.daYun?.startAge != null ? `${chart.daYun.startAge} 岁起运` : '精确起运'}</span></header><LuckCycles cycles={cycles} chart={chart} /></section>
+      <section className="luck-section"><header><h3>大运流年</h3><span>{chart.daYun?.isForward === true ? '顺行' : chart.daYun?.isForward === false ? '逆行' : '运程'} · {chart.daYun?.startAge != null ? `${chart.daYun.startAge} 岁起运` : '精确起运'}{chart.daYun?.startDate ? ` · ${String(chart.daYun.startDate).slice(0, 10)}` : ''}</span></header><LuckTimeline cycles={cycles} chart={chart} /></section>
       <section className="relations-section"><header><h3>地支关系</h3><span>{interactions.length} 条可追溯关系</span></header><Relations interactions={interactions} /></section>
     </div>
   </div>;
@@ -245,15 +245,54 @@ function FiveElements({ counts, total }: { counts: Record<string, number>; total
   return <div className="five-elements"><h3>五行平衡</h3><div className="element-orbit">{order.map((name, index) => { const angle = (index * 72 - 90) * Math.PI / 180; const left = 50 + Math.cos(angle) * 34; const top = 50 + Math.sin(angle) * 34; return <div key={name} className="element-node" style={{ left: `${left}%`, top: `${top}%`, borderColor: colors[name], color: colors[name] }}><b>{name}</b><small>{Math.round(counts[name] / total * 100)}%</small></div>; })}<div className="orbit-center">生克<br />制化</div></div><div className="element-bars">{order.map((name) => <div key={name}><span>{name}</span><i><b style={{ width: `${Math.max(5, counts[name] / total * 100)}%`, background: colors[name] }} /></i><em>{counts[name]}</em></div>)}</div></div>;
 }
 
-function LuckCycles({ cycles, chart }: { cycles: any[]; chart: Json }) {
-  const fallback = ['己酉', '庚戌', '辛亥', '壬子', '癸丑', '甲寅', '乙卯', '丙辰'];
-  const values = cycles.length ? cycles.slice(0, 8) : fallback.map((ganZhi, index) => ({ ganZhi, startAge: (chart.daYun?.startAge ?? 4) + index * 10, startYear: (chart.daYun?.startYear ?? 2001) + index * 10 }));
+function getYearGanZhi(year: number) {
+  const stems = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  const branches = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  return `${stems[((year - 4) % 10 + 10) % 10]}${branches[((year - 4) % 12 + 12) % 12]}`;
+}
+
+function LuckTimeline({ cycles, chart }: { cycles: any[]; chart: Json }) {
+  const fallback = ['己酉', '庚戌', '辛亥', '壬子', '癸丑', '甲寅', '乙卯', '丙辰', '丁巳'];
+  const values = cycles.length ? cycles : fallback.map((ganZhi, index) => ({ ganZhi, startAge: (chart.daYun?.startAge ?? 4) + index * 10, startYear: (chart.daYun?.startYear ?? 2001) + index * 10 }));
   const currentYear = new Date().getFullYear();
-  return <div className="luck-grid">{values.map((cycle, index) => { const ganZhi = cycle.ganZhi ?? cycle.pillar ?? `${cycle.stem ?? ''}${cycle.branch ?? ''}`; const age = cycle.startAge ?? cycle.age ?? (chart.daYun?.startAge ?? 4) + index * 10; const year = cycle.startYear ?? cycle.year ?? (chart.daYun?.startYear ?? 2001) + index * 10; const endYear = cycle.endYear ?? Number(year) + 9; return <div key={index} className={currentYear >= Number(year) && currentYear <= Number(endYear) ? 'current' : ''}><span>{age}–{cycle.endAge ?? Number(age) + 9}岁</span><b>{ganZhi || '—'}</b><small>{year}–{endYear}</small></div>; })}</div>;
+  const currentCycleIndex = Math.max(0, values.findIndex((cycle, index) => {
+    const startYear = Number(cycle.startYear ?? cycle.year ?? (chart.daYun?.startYear ?? 2001) + index * 10);
+    const endYear = Number(cycle.endYear ?? startYear + 9);
+    return currentYear >= startYear && currentYear <= endYear;
+  }));
+  const [selectedIndex, setSelectedIndex] = useState(currentCycleIndex);
+  const selectedCycle = values[selectedIndex] ?? values[0];
+  const selectedStartYear = Number(selectedCycle?.startYear ?? selectedCycle?.year ?? chart.daYun?.startYear ?? currentYear);
+  const selectedStartAge = Number(selectedCycle?.startAge ?? selectedCycle?.age ?? chart.daYun?.startAge ?? 1);
+  const selectedEndYear = Number(selectedCycle?.endYear ?? selectedStartYear + 9);
+  const annuals = selectedCycle?.annuals?.length
+    ? selectedCycle.annuals
+    : Array.from({ length: selectedEndYear - selectedStartYear + 1 }, (_, offset) => ({
+      year: selectedStartYear + offset,
+      age: selectedStartAge + offset,
+      ganZhi: getYearGanZhi(selectedStartYear + offset),
+    }));
+
+  return <div className="luck-timeline">
+    <div className="luck-grid" aria-label="大运列表">{values.map((cycle, index) => {
+      const ganZhi = cycle.ganZhi ?? cycle.pillar ?? `${cycle.stem ?? ''}${cycle.branch ?? ''}`;
+      const age = cycle.startAge ?? cycle.age ?? (chart.daYun?.startAge ?? 4) + index * 10;
+      const year = cycle.startYear ?? cycle.year ?? (chart.daYun?.startYear ?? 2001) + index * 10;
+      const endYear = cycle.endYear ?? Number(year) + 9;
+      const isCurrent = currentYear >= Number(year) && currentYear <= Number(endYear);
+      return <button type="button" key={cycle.index ?? index} className={`${isCurrent ? 'current' : ''} ${selectedIndex === index ? 'selected' : ''}`} aria-pressed={selectedIndex === index} onClick={() => setSelectedIndex(index)}><span>{age}–{cycle.endAge ?? Number(age) + 9}岁</span><b>{ganZhi || '—'}</b><small>{year}–{endYear}</small></button>;
+    })}</div>
+    <div className="annual-heading"><div><h4>流年</h4><span>{selectedCycle?.ganZhi ?? `${selectedCycle?.stem ?? ''}${selectedCycle?.branch ?? ''}`}大运 · 点击上方大运查看对应十年</span></div><small>流年以立春换岁</small></div>
+    <div className="annual-grid" aria-label="流年列表">{annuals.map((annual: Json) => {
+      const interactions = annual.interactions ?? [];
+      const relationNames = Array.from(new Set(interactions.map((item: Json) => translateRelation(item.type)))).slice(0, 3).join(' · ');
+      return <article key={annual.year} className={Number(annual.year) === currentYear ? 'current' : ''} title={interactions.map(formatInteraction).join('\n')}><span>{annual.year} · {annual.age}岁</span><b>{annual.ganZhi ?? `${annual.stem ?? ''}${annual.branch ?? ''}`}</b><small>{annual.stemTenGod ?? '流年'}{relationNames ? ` · ${relationNames}` : ''}</small></article>;
+    })}</div>
+  </div>;
 }
 
 function Relations({ interactions }: { interactions: any[] }) {
-  const rows = interactions.length ? interactions.slice(0, 5) : [{ type: '合', description: '命盘中未检出额外关系' }];
+  const rows = interactions.length ? interactions : [{ type: '合', description: '命盘中未检出额外关系' }];
   return <div className="relation-list">{rows.map((item, index) => <div key={item.id ?? index}><b>{translateRelation(item.type ?? item.id ?? '关系')}</b><span>{formatInteraction(item)}</span><code>{item.id ?? `relation-${index + 1}`}</code></div>)}</div>;
 }
 
