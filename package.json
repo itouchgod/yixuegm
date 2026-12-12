@@ -2,6 +2,7 @@
   "name": "yixue-tianji",
   "private": true,
   "version": "0.1.0",
+  "homepage": "https://www.godmind.cc/",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k \"tsx watch server/index.ts\" \"vite\"",
@@ -10,10 +11,9 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit"
   },
   "dependencies": {
-    "@openfate/astrology-engine": "0.3.0",
-    "@openfate/bazi-engine": "2.2.0",
-    "@openfate/true-solar-time": "4.0.2",
-    "@openfate/ziwei-engine": "0.3.0",
+    "chart-engine-bazi": "npm:@openfate/bazi-engine@2.2.0",
+    "chart-engine-western": "npm:@openfate/astrology-engine@0.3.0",
+    "chart-engine-ziwei": "npm:@openfate/ziwei-engine@0.3.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "lucide-react": "^0.468.0",

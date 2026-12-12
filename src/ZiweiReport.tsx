@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
-import type { Palace, Star, ZiweiChart } from '@openfate/ziwei-engine';
+import type { Palace, Star, ZiweiChart } from 'chart-engine-ziwei';
 import { ChevronDown, X } from 'lucide-react';
 import { ChartFacts, PatternNames, localChartTime, type ChartPatterns } from './ChartReportParts';
 
-export type ZiweiReportData = { chart: ZiweiChart; patterns: ChartPatterns };
+export type ZiweiReportData = { chart: Omit<ZiweiChart, 'profile'>; patterns: ChartPatterns };
 
 const PALACE_SLOTS = [
   ['巳', 1, 1], ['午', 1, 2], ['未', 1, 3], ['申', 1, 4],
@@ -129,7 +129,6 @@ export function ZiweiReport({ data, city }: { data: ZiweiReportData; city: strin
           })}
         </dl>
         <PatternNames patterns={patterns} />
-        <small>计算谱系 {chart.profile}</small>
       </div>
     </details>
 

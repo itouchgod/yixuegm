@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { BaziChart, BranchInteraction, CalendarDateTime, DaYunCycle, Pillar } from '@openfate/bazi-engine';
+import type { BaziChart, BranchInteraction, CalendarDateTime, DaYunCycle, Pillar } from 'chart-engine-bazi';
 import { ChevronDown, X } from 'lucide-react';
 
 type AnnualLuck = {

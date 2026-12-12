@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import type { Aspect, Body, Position, WesternChart } from '@openfate/astrology-engine';
+import type { Aspect, Body, Position, WesternChart } from 'chart-engine-western';
 import { ChevronDown } from 'lucide-react';
 import { ChartFacts, PatternNames, localChartTime, type ChartPatterns } from './ChartReportParts';
 
-export type WesternReportData = { chart: WesternChart; patterns: ChartPatterns };
+type ReportChart = Omit<WesternChart, 'profile'>;
+export type WesternReportData = { chart: ReportChart; patterns: ChartPatterns };
 
 const BODIES: Record<Body, { symbol: string; label: string }> = {
   Sun: { symbol: '☉', label: '太阳' }, Moon: { symbol: '☽', label: '月亮' },
@@ -130,7 +131,7 @@ export function WesternReport({ data, city }: { data: WesternReportData; city: s
   </>;
 }
 
-function AstroWheel({ chart, selectedBody }: { chart: WesternChart; selectedBody: Body | null }) {
+function AstroWheel({ chart, selectedBody }: { chart: ReportChart; selectedBody: Body | null }) {
   const ascendant = chart.angles?.ascendant ?? 0;
   const point = (longitude: number, radius: number) => {
     const angle = (180 - (longitude - ascendant)) * Math.PI / 180;
